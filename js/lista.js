@@ -5,7 +5,6 @@ import { collection, getDocs, doc, deleteDoc, setDoc, getDoc }
 const listaAgendamentosDiv = document.getElementById("lista-agendamentos");
 let edicao = null; // Variável global para edição
 
-// Buscar todos os agendamentos
 async function buscarAgendamentos() {
   const snapshot = await getDocs(collection(db, "agendamentos"));
   const agendamentos = [];
@@ -15,7 +14,7 @@ async function buscarAgendamentos() {
   return agendamentos;
 }
 
-// Carregar lista na tela
+
 async function carregarListaDeAgendamentos() {
   listaAgendamentosDiv.innerHTML = "<p>Carregando agendamentos...</p>";
 
@@ -28,7 +27,7 @@ async function carregarListaDeAgendamentos() {
   }
 }
 
-// Renderizar lista na tela
+
 function renderizarListaDeAgendamentos(agendamentos) {
   listaAgendamentosDiv.innerHTML = "";
 
@@ -54,7 +53,6 @@ function renderizarListaDeAgendamentos(agendamentos) {
   addEventListeners();
 }
 
-// Excluir agendamento
 async function excluirAgendamento(id) {
   try {
     await deleteDoc(doc(db, "agendamentos", id));
@@ -67,7 +65,6 @@ async function excluirAgendamento(id) {
   }
 }
 
-// Buscar agendamento por ID
 async function buscarAgendamentoPorId(id) {
   try {
     const docSnap = await getDoc(doc(db, "agendamentos", id));
@@ -79,7 +76,6 @@ async function buscarAgendamentoPorId(id) {
   }
 }
 
-// Lidar com clique nos botões
 async function lidarClique(event) {
   const btnExcluir = event.target.closest(".btn-Excluir");
   const btnEditar = event.target.closest(".btn-Editar");
@@ -116,7 +112,7 @@ async function lidarClique(event) {
   }
 }
 
-// Salvar edição
+
 document.getElementById("btnSalvarEdicao").addEventListener("click", async () => {
   const id = edicao.id.value;
   const novosDados = {
@@ -137,15 +133,15 @@ document.getElementById("btnSalvarEdicao").addEventListener("click", async () =>
   }
 });
 
-// Cancelar edição
+
 document.getElementById("btnCancelarEdicao").addEventListener("click", () => {
   edicao.formulario.style.display = "none";
 });
 
-// Adicionar listener na lista
+
 function addEventListeners() {
   listaAgendamentosDiv.addEventListener("click", lidarClique);
 }
 
-// Inicializar
+
 document.addEventListener("DOMContentLoaded", carregarListaDeAgendamentos);
